@@ -7,7 +7,8 @@ short in equal amounts (momentum), or the opposite (reversal: losers bounce, win
 same size, so a market that rises or falls as a whole changes little: the result comes from coin selection.
 
 Rules
-* Data: OKX USDT perpetual swaps, 4h candles, top N coins by 24h volume today, about 3 years back.
+* Data: OKX USDT perpetual swaps that were already listed about 3 years ago (crypto only), top N of those by
+  24h volume today, 4h candles, about 3 years back.
 * At the close of bar t: signal = return over the last L bars (L*4h). From bar t+1 on, hold +0.5/K on each of the
   top K and -0.5/K on each of the bottom K (gross exposure 1). Weights are kept until the next rebalance (H bars).
 * Cost: every change of weight pays FEE_SIDE (0.06% = OKX taker fee plus slippage) of the amount traded.
@@ -56,12 +57,28 @@ def okx(path, params, tries=4):
     return []
 
 
+def listed_before(days):
+    """USDT swaps that already traded `days` days ago. This leaves out the new stock, gold, oil and pre-IPO
+    contracts OKX added in 2025-2026 (first run on Dec 12 picked NVDA, QQQ, XAU, CL, ANTHROPIC... and only
+    14 months of history), so the test is on real crypto coins over the full period."""
+    cutoff = (time.time() - days * 86400) * 1000
+    keep = set()
+    for i in okx("/public/instruments", {"instType": "SWAP"}):
+        try:
+            if i.get("instId", "").endswith("-USDT-SWAP") and int(i.get("listTime") or 0) <= cutoff:
+                keep.add(i["instId"])
+        except Exception:
+            pass
+    return keep
+
+
 def top_coins(n):
+    old = listed_before(DAYS)
     out = []
     for t in okx("/market/tickers", {"instType": "SWAP"}):
         inst = t.get("instId", "")
         base = inst.split("-")[0]
-        if not inst.endswith("-USDT-SWAP") or base in EXCLUDE:
+        if not inst.endswith("-USDT-SWAP") or base in EXCLUDE or inst not in old:
             continue
         try:
             out.append((float(t["volCcy24h"]) * float(t["last"]), base))
