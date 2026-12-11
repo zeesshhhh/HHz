@@ -1,0 +1,80 @@
+{
+ "updated": "2026-12-11T23:31:23+00:00",
+ "coins": [
+  "BTC",
+  "ETH",
+  "SOL",
+  "XRP",
+  "PEPE",
+  "DOGE",
+  "LTC",
+  "NEAR",
+  "BCH",
+  "WOO",
+  "LINK",
+  "SUI",
+  "XLM",
+  "AAVE",
+  "FIL",
+  "WLD",
+  "UNI",
+  "BNB",
+  "ALGO",
+  "ADA",
+  "AVAX",
+  "ARB",
+  "DOT",
+  "APE",
+  "INJ",
+  "UMA",
+  "TRX",
+  "SHIB",
+  "BLUR",
+  "OP"
+ ],
+ "missing": [],
+ "from": "2023-12-08",
+ "to": "2026-12-11",
+ "split": "2025-06-09",
+ "bars": 6599,
+ "fee_side_pct": 0.06,
+ "k": 5,
+ "versions": 24,
+ "versions_positive_both_halves": 0,
+ "best_on_older_half": {
+  "version": "momentum 3d lookback, rebalance 12h",
+  "older": {
+   "total_pct": 19.0,
+   "per_year_pct": 12.3,
+   "sharpe": 0.52,
+   "max_drawdown_pct": -45.1,
+   "months_positive": "9/19",
+   "corr_with_btc": -0.06
+  },
+  "newer_untouched": {
+   "total_pct": -46.7,
+   "per_year_pct": -34.1,
+   "sharpe": -1.53,
+   "max_drawdown_pct": -54.8,
+   "months_positive": "6/19",
+   "corr_with_btc": -0.05
+  }
+ },
+ "benchmarks": {
+  "hold_btc": {
+   "total_pct": 7.5,
+   "per_year_pct": 2.4,
+   "sharpe": 0.29,
+   "max_drawdown_pct": -66.3,
+   "months_positive": "19/37"
+  },
+  "hold_all_coins_equally": {
+   "total_pct": -46.1,
+   "per_year_pct": -18.5,
+   "sharpe": 0.09,
+   "max_drawdown_pct": -84.6,
+   "months_positive": "16/37"
+  }
+ },
+ "seconds": 642
+}
