@@ -1,0 +1,30 @@
+name: Short-term lab
+# Runs once when you press "Run workflow". Tests short-term market-neutral strategies on about 3 years of history.
+# Results go to the "shortlab-data" branch. It does not touch the bot, the app or their data.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pandas numpy requests
+      - name: Run the short-term lab
+        env:
+          SL_DIR: shortlab_out
+        run: python shortlab.py
+      - name: Publish results to the shortlab-data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shortlab_out
+          git init -q
+          git checkout -q -b shortlab-data
+          git add -A
+          git -c user.name=short-lab -c user.email=short-lab@users.noreply.github.com commit -qm "short-term lab $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" shortlab-data
